@@ -14,7 +14,7 @@
 module.exports = {
   apps: [
     {
-      name: "fire-safety-api",
+      name: "kanha-fire-api",
       cwd: "./server",
       script: "dist/server.js",
       instances: 1,
@@ -37,7 +37,7 @@ module.exports = {
       time: true,
     },
     {
-      name: "fire-safety-worker",
+      name: "kanha-fire-worker",
       cwd: "./server",
       script: "dist/worker.js",
       instances: 1,
@@ -61,4 +61,3 @@ module.exports = {
     },
   ],
 };
-
