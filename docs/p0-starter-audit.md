@@ -7,7 +7,7 @@ Scope: read-only source/configuration/public-metadata inspection; no starter ins
 
 ## 1. Repositories and evidence boundary
 
-The Fire Safety repository is at `D:\MERN\fire-safety`. The reference starter is the user-supplied Prem Electronics checkout at `D:\MERN\prem-electronics`; its project guide is `D:\MERN\prem-electronics\.agents\rules\prem.md`.
+The Fire Safety repository is at `D:\MERN\kanha-kanha-fire-safety`. The reference starter is the user-supplied Prem Electronics checkout at `D:\MERN\prem-electronics`; its project guide is `D:\MERN\prem-electronics\.agents\rules\prem.md`.
 
 The starter was inspected read-only. Its working tree reports no status entries when Git is invoked with a one-command safe-directory override; branch output is `Dj`. No global Git configuration was changed. No `.env`, database, upload bytes, credentials, or electronics business data was opened or copied. Package manifests, lockfile metadata, source/configuration, migration filenames/journal and test filenames were inspected. `npm ls --depth=0` was used to observe the already installed dependency tree; source/runtime tests were not run in Prem.
 

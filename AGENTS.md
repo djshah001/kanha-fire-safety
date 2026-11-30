@@ -16,14 +16,14 @@ Use the current task and local `memory.md` to determine phase/status. Do not ass
 
 At the start of a new phase, read the six root documents once and inspect the actual repository. For a focused follow-up, read only the relevant sections and changed code; do not reread everything before every edit.
 
-| File | Authority / when to consult |
-| --- | --- |
-| `memory.md` | Current decisions, progress, unresolved items and next action |
-| `prd.md` | Product scope, user journeys, behavior and acceptance criteria |
-| `rules.md` | Detailed business invariants and engineering conventions |
-| `phase.md` | Selected phase, dependencies, deliverables and exit conditions |
-| `architechture.md` | Module boundaries, data model, API, jobs and infrastructure |
-| `design.md` | Navigation, components, responsive behavior and exact theme |
+| File               | Authority / when to consult                                    |
+| ------------------ | -------------------------------------------------------------- |
+| `memory.md`        | Current decisions, progress, unresolved items and next action  |
+| `prd.md`           | Product scope, user journeys, behavior and acceptance criteria |
+| `rules.md`         | Detailed business invariants and engineering conventions       |
+| `phase.md`         | Selected phase, dependencies, deliverables and exit conditions |
+| `architechture.md` | Module boundaries, data model, API, jobs and infrastructure    |
+| `design.md`        | Navigation, components, responsive behavior and exact theme    |
 
 Preserve the spelling `architechture.md`. Use relevant `docs/` outputs when available. A separate phase prompt adds task-specific scope; it does not mean every future phase is authorized.
 
@@ -35,7 +35,7 @@ Latest explicit user decisions take precedence over older project suggestions. D
 - Execute the requested phase to a concrete, reviewable result. Use a short plan for substantial work; avoid unnecessary ceremony for small changes.
 - P0 is planning/starter inspection. Produce its documents and accurate status; do not install, scaffold application code, run migrations or deploy during a P0-only task.
 - P1 and later implementation completes database → API → UI → appropriate verification for the selected module. Do not create empty future modules or mock production dashboards.
-- Inspect the actual Prem starter if available. Reuse reviewed infrastructure with improvements; keep independent data/secrets and fresh fire-safety business models. Do not modify Prem unless explicitly requested.
+- Inspect the actual Prem starter if available. Reuse reviewed infrastructure with improvements; keep independent data/secrets and fresh kanha-fire-safety business models. Do not modify Prem unless explicitly requested.
 - Do not widen scope into later modules, external messages, production data changes, deployment, publishing or Git commits unless the task authorizes them. Proceed with already authorized work without repeatedly asking for permission.
 
 ## Business rules that must survive every change

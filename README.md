@@ -10,7 +10,6 @@ Run `npm run test:quotation:local` for the isolated quotation journey. It uses t
 
 Purchase executive/manager prepares quotations; administrators can access all company records and functions. Ordinary employees need independent approval; administrators may approve their own work through an audited override. Create quotation preloads editable terms from the reference workbook, with seven-day validity and 50/30/15/5 milestones. After recording customer acceptance, an authorized payment-plan user can configure the cash/non-cash split. BOQ workspace includes a PDF action; newly issued quotation PDFs use the portrait reference layout. Run migrations and refresh your login to load the updated menus. Existing issued PDFs remain preserved.
 
-
 Internal web application for the Fire Safety CRM, engineering, project baseline, and procurement pilot.
 
 ## Requirements
@@ -54,8 +53,8 @@ Stop it with `npm run db:local:stop`. It uses trust authentication, listens only
 Create the empty database, then apply and bootstrap it with explicit local company/admin values from `server/.env`:
 
 ```powershell
-npm run db:migrate --workspace @fire-safety/server
-npm run bootstrap:admin --workspace @fire-safety/server
+npm run db:migrate --workspace @kanha-fire-safety/server
+npm run bootstrap:admin --workspace @kanha-fire-safety/server
 npm run dev
 ```
 
@@ -75,19 +74,19 @@ To replace all local operational test data with a fresh current dataset, run `np
 
 Default local credentials use password `FireSafetyDemo123!`:
 
-| Account | Email | Role/access |
-| --- | --- | --- |
-| Demo administrator | `demo.admin@example.test` | All company records/operations, including audited self-approval overrides |
-| Sales manager | `demo.sales.manager@example.test` | CRM management and assignment |
-| Sales executive | `demo.sales.executive@example.test` | Assigned CRM records |
-| Design engineer | `demo.designer@example.test` | Assigned design work |
-| Design head | `demo.design.head@example.test` | Engineer assignment, design work/review and technical sourcing-substitution review |
-| Purchase manager | `demo.purchase.manager@example.test` | Masters, immutable catalogue rate versions, BOQ/purchase review and assigned supplier selection |
-| Purchase executive | `demo.purchase.executive@example.test` | Masters, assigned BOQ markup entry, requisitions, RFQs and offer capture |
-| Receiver | `demo.receiver@example.test` | Read-only vendor and item access |
-| Storekeeper | `demo.storekeeper@example.test` | Warehouses, opening stock, transfers, stock adjustments, reservations, and material issue requests |
-| Site engineer | `demo.site.engineer@example.test` | Assigned project tasks, daily progress reports (DPRs), POD delivery confirmation, site returns, and quality inspections |
-| Accountant | `demo.accountant@example.test` | Customer invoices, cash/non-cash receipts, 3-way matched vendor bills, project P&L, and Tally exports |
+| Account            | Email                                  | Role/access                                                                                                             |
+| ------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Demo administrator | `demo.admin@example.test`              | All company records/operations, including audited self-approval overrides                                               |
+| Sales manager      | `demo.sales.manager@example.test`      | CRM management and assignment                                                                                           |
+| Sales executive    | `demo.sales.executive@example.test`    | Assigned CRM records                                                                                                    |
+| Design engineer    | `demo.designer@example.test`           | Assigned design work                                                                                                    |
+| Design head        | `demo.design.head@example.test`        | Engineer assignment, design work/review and technical sourcing-substitution review                                      |
+| Purchase manager   | `demo.purchase.manager@example.test`   | Masters, immutable catalogue rate versions, BOQ/purchase review and assigned supplier selection                         |
+| Purchase executive | `demo.purchase.executive@example.test` | Masters, assigned BOQ markup entry, requisitions, RFQs and offer capture                                                |
+| Receiver           | `demo.receiver@example.test`           | Read-only vendor and item access                                                                                        |
+| Storekeeper        | `demo.storekeeper@example.test`        | Warehouses, opening stock, transfers, stock adjustments, reservations, and material issue requests                      |
+| Site engineer      | `demo.site.engineer@example.test`      | Assigned project tasks, daily progress reports (DPRs), POD delivery confirmation, site returns, and quality inspections |
+| Accountant         | `demo.accountant@example.test`         | Customer invoices, cash/non-cash receipts, 3-way matched vendor bills, project P&L, and Tally exports                   |
 
 On a fresh database the dataset includes three customers with billing/tax profiles and contacts/sites, 28 leads, eight lead purposes, ten market sectors, ten sector BOQ templates, 22 opportunities, 21 design jobs, one optional survey draft, two projects, two sourcing comparisons, eight quotation revisions and employee-specific notifications. The catalogue has 44 generic products: all 39 billable variants from the supplied BOQ reference plus the five earlier demo items. They use four units, eight categories, 35 families, 16 makes, 59 brand/model offerings and 109 immutable INR rate versions. Source headings/totals are not products; sizes, common scope and specifications are retained. Standards and services remain unbranded. Each reference offering has January/October 2026 demo rate history; alternative makes and a second model from the same make have different synthetic rates. Source row references, missing-rate assumptions and the workbook SHA-256 are retained in `server/src/scripts/data/boq-reference.json`; the seed no longer needs the original Downloads path.
 
@@ -97,37 +96,37 @@ Reruns preserve tested design/BOQ/quotation states, modified draft terms, immuta
 
 Use these independent records as workflow starting points:
 
-| Start record | Initial state | Suggested test |
-| --- | --- | --- |
-| `DEMO-LEAD-001` | New assigned lead | Edit the lead, add activity/attachment, schedule a follow-up and test scope isolation. |
-| `DEMO-LEAD-003` | Qualified lead, no design job | As sales manager assign the design head; then sign in as that head and assign the engineer. |
-| `DEMO-LEAD-006` | Authorized design job, no package revision | As the designer create a revision, select and upload multiple CAD/PDF files, submit, review as design head, then record the customer decision as sales. |
-| Notification center | Seeded personal alerts plus live workflow events | Sign in as designer, design head, or purchase manager; use the header bell and `/notifications`, then filter/read an item. The designer can open an unfinished design and record a 3-day buffer with a reason. |
-| `DEMO-PRJ-001` | Started project with no commercial award | Sign in as sales manager, designer, design head or sales executive and open Projects. Confirm the immutable design evidence, explicit team and visible `Unawarded` commercial state. |
-| `DEMO-LEAD-007` | Customer-approved design, optional survey draft, no BOQ | As the designer upload survey PDF/photos and finalize survey S1; create S2 to test immutable history. Independently create the BOQ from its sector template, enter quantities, start costing to snapshot catalogue rates, enter markup percentages, and complete both approvals. |
-| `DEMO-LEAD-004` | Approved design/BOQ checkpoint, no project or quotation | Start the project while unawarded. As purchase create a quotation, choose approved make/model options, edit terms/document details, preview and submit. Test ordinary contributor self-approval denial. Configure the cash/non-cash plan after customer acceptance. |
-| `DEMO-LEAD-008` | Submitted quotation | Approve/return as administrator; the purchase executive/manager are contributors. Administrator contributors can also approve with an audited override. |
-| `DEMO-LEAD-009` | Approved quotation | Issue/download the immutable demo PDF as purchase; record accepted/declined customer evidence as assigned sales. |
-| `DEMO-REQ-001` | Open RFQ with two equivalent submitted offers | Sign in as purchase executive to inspect the normalized capture, then as purchase manager to select either vendor with a reason. The lower price is not automatic. |
-| `DEMO-REQ-SUB-001` | Open RFQ with one pending technical deviation | Sign in as design head and open **Procurement → Technical reviews**. Approve or reject the exact line with a reason; confirm that rates and other commercial terms are absent. Then sign in as purchase manager and verify that only an approved deviation permits supplier selection. |
-| `DEMO-LEAD-010`–`012` | Additional new/contacted/lost leads | Exercise search, sorting, filters, selection and 10-row pagination. |
+| Start record          | Initial state                                           | Suggested test                                                                                                                                                                                                                                                                         |
+| --------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DEMO-LEAD-001`       | New assigned lead                                       | Edit the lead, add activity/attachment, schedule a follow-up and test scope isolation.                                                                                                                                                                                                 |
+| `DEMO-LEAD-003`       | Qualified lead, no design job                           | As sales manager assign the design head; then sign in as that head and assign the engineer.                                                                                                                                                                                            |
+| `DEMO-LEAD-006`       | Authorized design job, no package revision              | As the designer create a revision, select and upload multiple CAD/PDF files, submit, review as design head, then record the customer decision as sales.                                                                                                                                |
+| Notification center   | Seeded personal alerts plus live workflow events        | Sign in as designer, design head, or purchase manager; use the header bell and `/notifications`, then filter/read an item. The designer can open an unfinished design and record a 3-day buffer with a reason.                                                                         |
+| `DEMO-PRJ-001`        | Started project with no commercial award                | Sign in as sales manager, designer, design head or sales executive and open Projects. Confirm the immutable design evidence, explicit team and visible `Unawarded` commercial state.                                                                                                   |
+| `DEMO-LEAD-007`       | Customer-approved design, optional survey draft, no BOQ | As the designer upload survey PDF/photos and finalize survey S1; create S2 to test immutable history. Independently create the BOQ from its sector template, enter quantities, start costing to snapshot catalogue rates, enter markup percentages, and complete both approvals.       |
+| `DEMO-LEAD-004`       | Approved design/BOQ checkpoint, no project or quotation | Start the project while unawarded. As purchase create a quotation, choose approved make/model options, edit terms/document details, preview and submit. Test ordinary contributor self-approval denial. Configure the cash/non-cash plan after customer acceptance.                    |
+| `DEMO-LEAD-008`       | Submitted quotation                                     | Approve/return as administrator; the purchase executive/manager are contributors. Administrator contributors can also approve with an audited override.                                                                                                                                |
+| `DEMO-LEAD-009`       | Approved quotation                                      | Issue/download the immutable demo PDF as purchase; record accepted/declined customer evidence as assigned sales.                                                                                                                                                                       |
+| `DEMO-REQ-001`        | Open RFQ with two equivalent submitted offers           | Sign in as purchase executive to inspect the normalized capture, then as purchase manager to select either vendor with a reason. The lower price is not automatic.                                                                                                                     |
+| `DEMO-REQ-SUB-001`    | Open RFQ with one pending technical deviation           | Sign in as design head and open **Procurement → Technical reviews**. Approve or reject the exact line with a reason; confirm that rates and other commercial terms are absent. Then sign in as purchase manager and verify that only an approved deviation permits supplier selection. |
+| `DEMO-LEAD-010`–`012` | Additional new/contacted/lost leads                     | Exercise search, sorting, filters, selection and 10-row pagination.                                                                                                                                                                                                                    |
 
 The new independent checkpoints use these lead numbers (search the lead or design directory):
 
-| Lead number | Test |
-| --- | --- |
-| `DEMO-LATEST-HEAD` | Sales has assigned only the design head. That head selects the engineer. |
-| `DEMO-LATEST-TIMER`, `DEMO-LATEST-BUFFER`, `DEMO-LATEST-OVERDUE` | Two-day clock, one used three-day extension, and an overdue task with all three buffers used. |
-| `DEMO-LATEST-CUSTOMER` | Record approval or changes requested for the exact sent design revision; evidence validation is visible. |
-| `DEMO-LATEST-BOQ-DRAFT`, `DEMO-LATEST-BOQ-SUBMITTED` | Designer quantities only; then purchase starts costing to freeze offering rates. |
-| `DEMO-LATEST-BOQ-COSTING` | Enter markup for each of the 50 frozen offering options; source rates cannot be edited here. |
-| `DEMO-LATEST-BOQ-PURCHASE`, `DEMO-LATEST-BOQ-ADMIN` | Purchase-head review, followed by final admin review. |
-| `DEMO-LATEST-QUOTE-DRAFT` | Purchase edits terms, document details and selected make/model; preview/export all 39 lines. |
-| `DEMO-LATEST-QUOTE-ISSUED` | Download the immutable PDF and record accepted/declined customer evidence. |
-| `DEMO-LATEST-QUOTE-ACCEPTED` | Customer accepted; cash/non-cash plan remains unconfigured. |
-| `DEMO-LATEST-QUOTE-PLANNED` | Customer accepted with a 20% cash / 80% non-cash full-value plan. No receipt/payment is claimed. |
-| `DEMO-LATEST-QUOTE-DECLINED` | Inspect exact-revision decline evidence and retained issued document. |
-| `DEMO-LATEST-ADMIN-OVERRIDE` | Administrator contributed to the submitted quotation and can approve/return it with an audited override. |
+| Lead number                                                      | Test                                                                                                     |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `DEMO-LATEST-HEAD`                                               | Sales has assigned only the design head. That head selects the engineer.                                 |
+| `DEMO-LATEST-TIMER`, `DEMO-LATEST-BUFFER`, `DEMO-LATEST-OVERDUE` | Two-day clock, one used three-day extension, and an overdue task with all three buffers used.            |
+| `DEMO-LATEST-CUSTOMER`                                           | Record approval or changes requested for the exact sent design revision; evidence validation is visible. |
+| `DEMO-LATEST-BOQ-DRAFT`, `DEMO-LATEST-BOQ-SUBMITTED`             | Designer quantities only; then purchase starts costing to freeze offering rates.                         |
+| `DEMO-LATEST-BOQ-COSTING`                                        | Enter markup for each of the 50 frozen offering options; source rates cannot be edited here.             |
+| `DEMO-LATEST-BOQ-PURCHASE`, `DEMO-LATEST-BOQ-ADMIN`              | Purchase-head review, followed by final admin review.                                                    |
+| `DEMO-LATEST-QUOTE-DRAFT`                                        | Purchase edits terms, document details and selected make/model; preview/export all 39 lines.             |
+| `DEMO-LATEST-QUOTE-ISSUED`                                       | Download the immutable PDF and record accepted/declined customer evidence.                               |
+| `DEMO-LATEST-QUOTE-ACCEPTED`                                     | Customer accepted; cash/non-cash plan remains unconfigured.                                              |
+| `DEMO-LATEST-QUOTE-PLANNED`                                      | Customer accepted with a 20% cash / 80% non-cash full-value plan. No receipt/payment is claimed.         |
+| `DEMO-LATEST-QUOTE-DECLINED`                                     | Inspect exact-revision decline evidence and retained issued document.                                    |
+| `DEMO-LATEST-ADMIN-OVERRIDE`                                     | Administrator contributed to the submitted quotation and can approve/return it with an audited override. |
 
 All downstream prerequisite revisions and evidence labels are explicitly synthetic and file-free. The survey draft contains metadata but no fabricated file row. `DEMO-LEAD-006` is the clean path for testing real design files, `DEMO-LEAD-007` tests real survey uploads, and issued quotation files are generated only through the application action.
 
@@ -137,26 +136,26 @@ The client runs at `http://localhost:5173` and proxies `/api` to the Express API
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Run client, API, and worker together |
-| `npm run dev:server` | Run only the API |
-| `npm run dev:worker` | Run only the persisted outbox worker |
-| `npm run typecheck` | Type-check both workspaces |
-| `npm run lint` | Lint both workspaces |
-| `npm run test` | Run implemented tests |
-| `npm run test:integration` | Run opt-in PostgreSQL integration tests (`INTEGRATION_DATABASE_URL` required) |
-| `npm run test:e2e` | Run Playwright tests using installed Microsoft Edge and a configured local API |
-| `npm run build` | Build server then client |
-| `npm run check` | Run the fast typecheck, lint, unit-test, and production-build chain |
-| `npm run db:generate --workspace @fire-safety/server` | Generate a reviewed Drizzle migration from schema changes |
-| `npm run db:migrate --workspace @fire-safety/server` | Apply committed migrations |
-| `npm run db:check --workspace @fire-safety/server` | Validate committed migration metadata |
-| `npm run bootstrap:admin --workspace @fire-safety/server` | Create the first company, branch, roles, and administrator |
-| `npm run seed:demo` | Add or refresh synthetic P1–P4 records in a loopback development database |
-| `npm run test:seed:local` | Verify catalogue completeness, totals, issued files, workflow stages and seed repeatability in a fresh isolated local database |
-| `npm run reset:demo` | Remove local operational test data and `DEMO-*` users while preserving non-demo accounts and access configuration |
-| `npm run db:local:start` / `db:local:stop` | Start or stop the isolated Windows development database |
+| Command                                                         | Purpose                                                                                                                        |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                                                   | Run client, API, and worker together                                                                                           |
+| `npm run dev:server`                                            | Run only the API                                                                                                               |
+| `npm run dev:worker`                                            | Run only the persisted outbox worker                                                                                           |
+| `npm run typecheck`                                             | Type-check both workspaces                                                                                                     |
+| `npm run lint`                                                  | Lint both workspaces                                                                                                           |
+| `npm run test`                                                  | Run implemented tests                                                                                                          |
+| `npm run test:integration`                                      | Run opt-in PostgreSQL integration tests (`INTEGRATION_DATABASE_URL` required)                                                  |
+| `npm run test:e2e`                                              | Run Playwright tests using installed Microsoft Edge and a configured local API                                                 |
+| `npm run build`                                                 | Build server then client                                                                                                       |
+| `npm run check`                                                 | Run the fast typecheck, lint, unit-test, and production-build chain                                                            |
+| `npm run db:generate --workspace @kanha-fire-safety/server`     | Generate a reviewed Drizzle migration from schema changes                                                                      |
+| `npm run db:migrate --workspace @kanha-fire-safety/server`      | Apply committed migrations                                                                                                     |
+| `npm run db:check --workspace @kanha-fire-safety/server`        | Validate committed migration metadata                                                                                          |
+| `npm run bootstrap:admin --workspace @kanha-fire-safety/server` | Create the first company, branch, roles, and administrator                                                                     |
+| `npm run seed:demo`                                             | Add or refresh synthetic P1–P4 records in a loopback development database                                                      |
+| `npm run test:seed:local`                                       | Verify catalogue completeness, totals, issued files, workflow stages and seed repeatability in a fresh isolated local database |
+| `npm run reset:demo`                                            | Remove local operational test data and `DEMO-*` users while preserving non-demo accounts and access configuration              |
+| `npm run db:local:start` / `db:local:stop`                      | Start or stop the isolated Windows development database                                                                        |
 
 There is intentionally no schema-push or destructive reset script.
 

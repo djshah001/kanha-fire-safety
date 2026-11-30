@@ -12,12 +12,12 @@
   - Built spacious right-aligned `CreateRequisitionSheet.tsx` (`sm:max-w-5xl`, React Hook Form + Zod + TanStack Query): project & warehouse selectors, Accepted Quotation status badge/missing-quote alert, line-by-line Store stock badges + tooltip (`On-Hand`, `Reserved`, `Incoming Open PO`, `Min/Max`), locked make/brand badges, `"Select Shortage Lines Only"` and `"Include Store Max Replenishment"` toggles, and direct MIR fulfillment link.
   - Replaced legacy BOQ requisition modal and wording across `RequisitionsPage.tsx` and `RequisitionWorkspacePage.tsx` with Accepted Quotation badges and locked make/model snapshot displays.
 - **Verification (2026-11-30)**:
-  - `npm --workspace @fire-safety/server run db:migrate` & `db:check`: Clean (`0040_wide_sharon_ventura.sql` applied; `Everything's fine 🐶🔥`).
-  - `npm run typecheck --workspaces --if-present`: `0` errors across `@fire-safety/client` and `@fire-safety/server`.
-  - `npm --workspace @fire-safety/server run lint` (`203` files) & targeted client `oxlint` (`CreateRequisitionSheet.tsx`, `RequisitionsPage.tsx`, `RequisitionWorkspacePage.tsx`, `api/procurement.ts`): `0` warnings, `0` errors.
-  - `npx --workspace @fire-safety/server vitest run --exclude src/app.test.ts`: `41/41` unit test files passed, `194/194` tests passed (including updated `procurement.schemas.test.ts` `6/6` and new `quotationRequisition.service.test.ts` `4/4` covering `403` storekeeper block, `409` unaccepted quotation block, brand-offering snapshot preservation, and brand-exact free stock calculations); `npx --workspace @fire-safety/server vitest run src/app.test.ts`: `1/1` file passed, `6/6` tests passed.
+  - `npm --workspace @kanha-fire-safety/server run db:migrate` & `db:check`: Clean (`0040_wide_sharon_ventura.sql` applied; `Everything's fine 🐶🔥`).
+  - `npm run typecheck --workspaces --if-present`: `0` errors across `@kanha-fire-safety/client` and `@kanha-fire-safety/server`.
+  - `npm --workspace @kanha-fire-safety/server run lint` (`203` files) & targeted client `oxlint` (`CreateRequisitionSheet.tsx`, `RequisitionsPage.tsx`, `RequisitionWorkspacePage.tsx`, `api/procurement.ts`): `0` warnings, `0` errors.
+  - `npx --workspace @kanha-fire-safety/server vitest run --exclude src/app.test.ts`: `41/41` unit test files passed, `194/194` tests passed (including updated `procurement.schemas.test.ts` `6/6` and new `quotationRequisition.service.test.ts` `4/4` covering `403` storekeeper block, `409` unaccepted quotation block, brand-offering snapshot preservation, and brand-exact free stock calculations); `npx --workspace @kanha-fire-safety/server vitest run src/app.test.ts`: `1/1` file passed, `6/6` tests passed.
   - Targeted PostgreSQL integration run (`vitest.integration.config.ts` on isolated `fire_safety_boq_quote_test`): `src/p4-procurement.integration.test.ts` (`1/1` passed, verifying `/api/v1/procurement/requisitions/options`, `409` rejection on draft quotations, `201` accepted-quotation requisition creation preserving `brandOfferingId`/`brandNameSnapshot`, and full RFQ → offer → substitution → selection flow). Note: other unrelated `.integration.test.ts` suites were not run.
-  - `npm --workspace @fire-safety/client run build`: Clean (`vite build` succeeded in `14.56s`).
+  - `npm --workspace @kanha-fire-safety/client run build`: Clean (`vite build` succeeded in `14.56s`).
 
 ## Technical-Only BOQ (Design Head Approval), Master-Default Quotation + Readiness Checklist, Hierarchical Document Folders & Mobile App Bar — 2026-11-29
 
@@ -33,11 +33,11 @@
   - Updated `QuotationWorkspacePage.tsx` and `api/quotations.ts` with the collapsible **Next-Step Readiness** checklist card (`Fix now` actions), **"Apply Bulk Markup %"** modal (`bulkMarkupQuotation`), and amber `Edited` rate-override badges + master-default tooltips.
   - Built reusable `DocumentFolderBrowser.tsx` + `api/platform.ts` document tree queries and wired the **Documents** repository into `ProjectPage.tsx` (as the `Documents` tab) and `CustomerDetailPage.tsx`.
 - **Verification (2026-11-30)**:
-  - `npm --workspace @fire-safety/server run db:migrate`: All `0000`–`0039` migrations applied cleanly to isolated `fire_safety_boq_quote_test`.
-  - `npm run typecheck`: `0` errors across `@fire-safety/client` and `@fire-safety/server`.
-  - `npm --workspace @fire-safety/server run lint`: `0` warnings, `0` errors across `202` server files (`oxlint`).
+  - `npm --workspace @kanha-fire-safety/server run db:migrate`: All `0000`–`0039` migrations applied cleanly to isolated `fire_safety_boq_quote_test`.
+  - `npm run typecheck`: `0` errors across `@kanha-fire-safety/client` and `@kanha-fire-safety/server`.
+  - `npm --workspace @kanha-fire-safety/server run lint`: `0` warnings, `0` errors across `202` server files (`oxlint`).
   - Targeted client `oxlint` across `13` modified/new files: `0` warnings, `0` errors.
-  - `npx --workspace @fire-safety/server vitest run --exclude src/app.test.ts`: `40/40` test files passed, `190/190` tests passed; `npx --workspace @fire-safety/server vitest run src/app.test.ts` (`BypassSandbox: true`): `1/1` file, `6/6` tests passed (total unit suite: `41/41` files, `196/196` tests passing).
+  - `npx --workspace @kanha-fire-safety/server vitest run --exclude src/app.test.ts`: `40/40` test files passed, `190/190` tests passed; `npx --workspace @kanha-fire-safety/server vitest run src/app.test.ts` (`BypassSandbox: true`): `1/1` file, `6/6` tests passed (total unit suite: `41/41` files, `196/196` tests passing).
   - Targeted PostgreSQL integration run (`vitest.integration.config.ts` on `fire_safety_boq_quote_test`, `BypassSandbox: true`): `2/2` files passed (`src/boq-quotation-documents.integration.test.ts` and `src/p3-quotation.integration.test.ts`, `2/2` tests passed). Note: other unrelated `.integration.test.ts` files were not included in this targeted run.
   - `npm run build`: Clean (`tsc -p tsconfig.build.json` and `tsc -b && vite build` in `8.24s`).
   - Limitation: Mobile viewport behavior (`375px`–`767px`) was verified via Tailwind responsive layout/overflow review and TypeScript/Vite production build, without an automated headless browser screenshot sweep.
@@ -57,11 +57,11 @@
 - **Frontend Platform UI (`client/src/`)**:
   - Updated `CommandPalette.tsx` (`Search ERP... ⌘K`) to use `/api/v1/search`, added `/approvals` (`ApprovalsInboxPage.tsx` with live sidebar count badge in `AppShell.tsx`), upgraded `DashboardPage.tsx` (`DashboardOperationsTabs.tsx`) with Store, Execution & Quality, Finance, and AMC tabs/KPIs/alerts, added `CustomerMergeDialog.tsx`, `CustomerOpportunityDialog.tsx`, `Reopen Lead` dialog (`LeadWorkPanel.tsx`), Offboarding Handover workload flow (`EmployeesPage.tsx`), Admin pages (`BranchesPage.tsx`, `AuditLogsPage.tsx`, `BackgroundJobsPage.tsx`, `CompanySettingsPage.tsx`), and reusable `MutationRetryAlert.tsx` across mobile/site forms (`DailyProgressReportsTab`, `VerifyPodSheet`, `PunchItemsTab`, `AmcContractWorkspacePage`).
 - **Verification (2026-11-29)**:
-  - `npm --workspace @fire-safety/server run db:migrate` & `db:check`: Clean (`0038_special_praxagora.sql`, `Everything's fine 🐶🔥`).
-  - `npm run typecheck --workspaces`: `0` errors across `@fire-safety/server` and `@fire-safety/client`.
+  - `npm --workspace @kanha-fire-safety/server run db:migrate` & `db:check`: Clean (`0038_special_praxagora.sql`, `Everything's fine 🐶🔥`).
+  - `npm run typecheck --workspaces`: `0` errors across `@kanha-fire-safety/server` and `@kanha-fire-safety/client`.
   - `npm run lint`: `0` errors across 198 files (`oxlint`).
   - `npm run build`: Clean (`tsc -p tsconfig.build.json` and `tsc -b && vite build` in `11.62s`).
-  - `npm --workspace @fire-safety/server test` (`40/40` non-loopback unit suites, `188/188` tests including `platform.service.test.ts` `6/6`) + `vitest run src/app.test.ts` (`6/6` loopback tests, `BypassSandbox: true`; total unit: `41/41` suites, `194/194` tests passing) + isolated `_test` PostgreSQL integration run against `fire_safety_platform_test` (`src/platform-finalization.integration.test.ts`: `1/1` passed covering Customer Merge, Lead Reopen, Search/Dashboard Redaction, Offboarding Cascade + Session Revocation, Branches CRUD, and Company Commercial Settings).
+  - `npm --workspace @kanha-fire-safety/server test` (`40/40` non-loopback unit suites, `188/188` tests including `platform.service.test.ts` `6/6`) + `vitest run src/app.test.ts` (`6/6` loopback tests, `BypassSandbox: true`; total unit: `41/41` suites, `194/194` tests passing) + isolated `_test` PostgreSQL integration run against `fire_safety_platform_test` (`src/platform-finalization.integration.test.ts`: `1/1` passed covering Customer Merge, Lead Reopen, Search/Dashboard Redaction, Offboarding Cascade + Session Revocation, Branches CRUD, and Company Commercial Settings).
 
 ## Phase 10: AMC Contracts, Installed Assets, Preventive Maintenance Visits & Breakdown Tickets — 2026-11-29
 
@@ -78,11 +78,11 @@
   - Built `AmcContractsPage.tsx`, `AmcContractWorkspacePage.tsx` (Assets, PM Visits Sheet + Checklist + Photos + Verify/PDF, Breakdown Tickets + Resolve/Spares Sheet, Billing & Spares invoicing), `AmcVisitsPage.tsx`, `AmcTicketsPage.tsx`, and `CreateAmcFromProjectDialog.tsx`.
   - Added permission-gated **AMC & Service** sidebar group (`AppShell.tsx`), routes (`App.tsx`), and **"Create AMC Contract"** CTA on operationally complete projects (`HandoverTab.tsx`).
 - **Verification (2026-11-29)**:
-  - `npm --workspace @fire-safety/server run db:migrate` & `db:check`: Clean (`Everything's fine 🐶🔥`).
-  - `npm run typecheck --workspaces`: `0` errors across `@fire-safety/client` and `@fire-safety/server`.
+  - `npm --workspace @kanha-fire-safety/server run db:migrate` & `db:check`: Clean (`Everything's fine 🐶🔥`).
+  - `npm run typecheck --workspaces`: `0` errors across `@kanha-fire-safety/client` and `@kanha-fire-safety/server`.
   - `npx oxlint server/src client/src/api/amc.ts client/src/features/amc/ client/src/app/App.tsx client/src/app/AppShell.tsx client/src/features/projects/quality/HandoverTab.tsx`: `0` warnings, `0` errors across 196 files (full `npm run lint --workspaces` had 32 pre-existing unused-import warnings in unrelated untouched CRM/Dashboard files and `0` errors).
-  - `npx --workspace @fire-safety/server vitest run --exclude src/app.test.ts`: 39/39 test files passed, 182/182 tests passed (including `amc.service.test.ts` 4/4, `finance.service.test.ts` 7/7, `qualityIntegration.test.ts` 5/5); `npx --workspace @fire-safety/server vitest run src/app.test.ts` (`BypassSandbox: true`): 1/1 file passed, 6/6 tests passed (total: 40/40 test files, 188/188 tests passing).
-  - `npm run build` (`@fire-safety/server` `tsc -p tsconfig.build.json` & `@fire-safety/client` `tsc -b && vite build`): Clean (`vite build` in `7.26s`).
+  - `npx --workspace @kanha-fire-safety/server vitest run --exclude src/app.test.ts`: 39/39 test files passed, 182/182 tests passed (including `amc.service.test.ts` 4/4, `finance.service.test.ts` 7/7, `qualityIntegration.test.ts` 5/5); `npx --workspace @kanha-fire-safety/server vitest run src/app.test.ts` (`BypassSandbox: true`): 1/1 file passed, 6/6 tests passed (total: 40/40 test files, 188/188 tests passing).
+  - `npm run build` (`@kanha-fire-safety/server` `tsc -p tsconfig.build.json` & `@kanha-fire-safety/client` `tsc -b && vite build`): Clean (`vite build` in `7.26s`).
 
 ## Phase 9: Commercial Operations, Cash/Non-Cash Receipts, 3-Way Matching, Project P&L & Tally Export — 2026-11-29
 
@@ -98,12 +98,12 @@
   - Built `/finance/invoices` (`FinanceInvoicesPage.tsx` + `InvoiceDetailSheet.tsx`), `/finance/receipts` (`FinanceReceiptsPage.tsx`), `/finance/vendor-bills` (`FinanceVendorBillsPage.tsx` + `VendorBillDetailSheet.tsx`), `/finance/tally-exports` (`TallyExportPage.tsx`), and the permission-gated **Finance** tab (`ProjectFinanceTab.tsx`) inside `ProjectPage.tsx`.
   - Updated `HandoverTab.tsx` Pre-Closure Reconciliation checklist & dialog to display unpaid customer invoices and unpaid vendor bills.
 - **Verification (2026-11-29)**:
-  - `npm --workspace @fire-safety/server run db:migrate` & `db:check`: Clean (`Everything's fine 🐶🔥`).
-  - `npm run typecheck`: `0` errors across `@fire-safety/client` and `@fire-safety/server`.
-  - `npm --workspace @fire-safety/server run lint`: `0` warnings, `0` errors across 175 files.
+  - `npm --workspace @kanha-fire-safety/server run db:migrate` & `db:check`: Clean (`Everything's fine 🐶🔥`).
+  - `npm run typecheck`: `0` errors across `@kanha-fire-safety/client` and `@kanha-fire-safety/server`.
+  - `npm --workspace @kanha-fire-safety/server run lint`: `0` warnings, `0` errors across 175 files.
   - Targeted client `oxlint` across modified/new files (`finance.ts`, `quality.ts`, `App.tsx`, `AppShell.tsx`, `features/finance/*`, `ProjectPage.tsx`, `HandoverTab.tsx`): `0` warnings, `0` errors.
-  - `npx --workspace @fire-safety/server vitest run --exclude src/app.test.ts`: 38/38 test files passed, 178/178 tests passed (including `finance.service.test.ts` 7/7 and `qualityIntegration.test.ts` 5/5); `npx --workspace @fire-safety/server vitest run src/app.test.ts` (loopback HTTP): 1/1 file passed, 6/6 tests passed (total: 39/39 test files, 184/184 tests passing).
-  - `npm run build` (`@fire-safety/server` & `@fire-safety/client`): Clean (`vite build` in `20.55s`).
+  - `npx --workspace @kanha-fire-safety/server vitest run --exclude src/app.test.ts`: 38/38 test files passed, 178/178 tests passed (including `finance.service.test.ts` 7/7 and `qualityIntegration.test.ts` 5/5); `npx --workspace @kanha-fire-safety/server vitest run src/app.test.ts` (loopback HTTP): 1/1 file passed, 6/6 tests passed (total: 39/39 test files, 184/184 tests passing).
+  - `npm run build` (`@kanha-fire-safety/server` & `@kanha-fire-safety/client`): Clean (`vite build` in `20.55s`).
 
 ## Procurement & PO Lifecycle Completion — 2026-11-28
 
@@ -137,12 +137,12 @@
   - Added `/procurement/fulfillment` (`QuotationFulfillmentPage.tsx`) with 5-stage tracker, accepted-quotation & warehouse selection, brand-exact breakdown, inline editable Store Issue / Project Shortage / Store Max Replenishment / Destination Type, MIR creation, and Requisition generation.
   - Upgraded `InventoryStockPage.tsx` (Brand/Make, Location, In-Transit, Min/Max columns, Low-Stock filter/badges, MIR Dispatch drawer, DC PDF & POD Photo links, Discrepancy resolution dialog, Site Returns tab, Transfer/Document dialogs), `RequisitionsPage.tsx` (Store Replenishment Queue `SRR-*` multi-select requisition conversion), and `ProjectPage.tsx` (`Materials` tab with DC list, POD verification sheet with required file upload and quantity checks, Site Return sheet).
 - **Verification (2026-11-28)**:
-  - `npm --workspace @fire-safety/server run db:check`: Clean (`Everything's fine 🐶🔥`).
+  - `npm --workspace @kanha-fire-safety/server run db:check`: Clean (`Everything's fine 🐶🔥`).
   - `npm run typecheck --workspaces --if-present`: 0 errors (client and server).
-  - `npm --workspace @fire-safety/server run lint`: 0 warnings, 0 errors across 157 files.
+  - `npm --workspace @kanha-fire-safety/server run lint`: 0 warnings, 0 errors across 157 files.
   - Changed client `oxlint` (`inventory.ts`, `InventoryStockPage.tsx`, `QuotationFulfillmentPage.tsx`, `RequisitionsPage.tsx`, `ProjectPage.tsx`, `App.tsx`, `AppShell.tsx`): 0 warnings, 0 errors across 7 files.
-  - `npm --workspace @fire-safety/server test`: 35/35 test files passed, 158/158 tests passed (including new `storeWorkflow.service.test.ts` 5/5 and `fulfillmentPlan.test.ts` 1/1).
-  - `npm --workspace @fire-safety/client run build`: Clean (`vite build` succeeded in 8.34s).
+  - `npm --workspace @kanha-fire-safety/server test`: 35/35 test files passed, 158/158 tests passed (including new `storeWorkflow.service.test.ts` 5/5 and `fulfillmentPlan.test.ts` 1/1).
+  - `npm --workspace @kanha-fire-safety/client run build`: Clean (`vite build` succeeded in 8.34s).
 
 ## Global Command Palette (`Cmd+K`) & Page Keyboard Shortcuts — 2026-11-27
 
@@ -201,11 +201,11 @@
   - Overhauled `BoqWorkspacePage.tsx` and added `BoqAddItemPopover.tsx` (`BoqAddItemDialog`): direct inline `<Input>` quantity entry with `Enter` navigation and sticky unsaved-edits bar + `409 Conflict` reload banner, searchable `cmdk` Catalogue Item picker, active Template Switcher dialog (`append`/`replace`), drag-and-drop & up/down row reordering, per-row delete, `<Checkbox>` multi-select with animated floating bulk action bars (Edit Section, Set Quantity, Remove Selected, Bulk Markup %), stale-rate banner + refresh button, and in-workspace search + Section/Category/Quantity/Costing filters.
   - Added in-workspace search & Section/Make/Selection filters to `QuotationWorkspacePage.tsx`, and URL-backed filters (`status`, `commercialState`, `sectorId`, `assigneeUserId`/`designerUserId`) + quick filter chips to `BoqQueuePage.tsx` and `QuotationQueuePage.tsx`.
 - **Verification (2026-11-26)**:
-  - `npm --workspace @fire-safety/server run db:check` & `db:migrate`: Clean (`0031_nice_menace.sql` applied).
+  - `npm --workspace @kanha-fire-safety/server run db:check` & `db:migrate`: Clean (`0031_nice_menace.sql` applied).
   - `npm run typecheck --workspaces --if-present`: 0 errors (client & server).
-  - `npm --workspace @fire-safety/server run lint` & targeted client `oxlint`: 0 errors, 0 warnings in server and all changed client files.
-  - `npm --workspace @fire-safety/client run build`: 0 errors.
-  - `npm --workspace @fire-safety/server test`: 31/31 test files passing, 142/142 tests passing (including `boq.workflow.test.ts`, expanded `boq.schemas.test.ts`, `quotation.pdf.test.ts`, and `quotation.excel.test.ts`).
+  - `npm --workspace @kanha-fire-safety/server run lint` & targeted client `oxlint`: 0 errors, 0 warnings in server and all changed client files.
+  - `npm --workspace @kanha-fire-safety/client run build`: 0 errors.
+  - `npm --workspace @kanha-fire-safety/server test`: 31/31 test files passing, 142/142 tests passing (including `boq.workflow.test.ts`, expanded `boq.schemas.test.ts`, `quotation.pdf.test.ts`, and `quotation.excel.test.ts`).
 
 ## Post-Conversion Opportunity Uploads, Reusable Dropzone, Enhanced Tables/Filters & Last-Editor Audit — 2026-11-26
 
@@ -222,11 +222,11 @@
   - Widened and redesigned `ConvertLeadDialog.tsx` (`sm:max-w-5xl lg:max-w-6xl`, two-column layout, duplicate-customer alert, existing customer summary preview, and drag-and-drop document queue).
   - Upgraded `ListToolbar.tsx` (`quickFilters`, dismissible `activeChips`, wider filter Sheet) and overhauled `LeadsPage.tsx` and `DesignJobsPage.tsx` tables, filter sheets, and last-modified-by displays.
 - **Verification (2026-11-26)**:
-  - `npm --workspace @fire-safety/server run db:check` & `db:migrate`: Clean (`0030_odd_polaris.sql` applied).
+  - `npm --workspace @kanha-fire-safety/server run db:check` & `db:migrate`: Clean (`0030_odd_polaris.sql` applied).
   - `npm run typecheck --workspaces`: 0 errors.
-  - `npm --workspace @fire-safety/server run lint`: 0 warnings, 0 errors across 150 files.
-  - `npm --workspace @fire-safety/client run build`: 2,775 modules transformed, built in 5.87s.
-  - `npm --workspace @fire-safety/server test`: 30/30 test files passing (135/135 tests, including filter schema validation and updated actor tracking assertions).
+  - `npm --workspace @kanha-fire-safety/server run lint`: 0 warnings, 0 errors across 150 files.
+  - `npm --workspace @kanha-fire-safety/client run build`: 2,775 modules transformed, built in 5.87s.
+  - `npm --workspace @kanha-fire-safety/server test`: 30/30 test files passing (135/135 tests, including filter schema validation and updated actor tracking assertions).
 
 ## Workflow Loopbacks, Strict Project-Start Gate, Opportunity Attachments & Employee Leave Handover — 2026-11-26
 
@@ -246,11 +246,11 @@
   - Added `ConvertLeadDialog.tsx` (`<Sheet>` with RHF + Zod, pre-filled customer/contact/site fields, debounced duplicate detection, and multi-file upload), disabled raw Lead uploads in `LeadWorkPanel.tsx`, added Opportunity / Client Documents card with sandboxed preview dialog in `DesignJobPage.tsx`, added Lead Hold/Resume/Lost & Design Abandonment & Quotation Decline `leadOutcome` controls, gated `StartProjectDialog.tsx` on `acceptedQuotation`, and added `LeaveHandoverSheet.tsx` + `On Leave` badges in `EmployeesPage.tsx` and assignment selectors.
   - Added site survey image uploads inside the "Create Site Survey Draft" dialog and `SurveyRevisionCard` for both assigned Design Engineers and Design Heads (`server/src/modules/engineering/engineering.service.ts`, `client/src/features/engineering/DesignJobPage.tsx`), added shared `LocalImageThumb` + `UploadedFilePreviewDialog` (`client/src/components/ImagePreview.tsx`) so uploaded images render actual thumbnails and click-to-enlarge previews instead of plain filenames across Survey Revisions, Opportunity Documents, Legacy Lead Attachments (`?inline=1` in `crm.routes.ts`), `ConvertLeadDialog.tsx`, and Vendor Documents (`GET /api/v1/masters/vendors/:id/documents/:documentId/download` + `VendorDetailSheet.tsx`).
 - **Demo Seed Refresh & Verification (2026-11-26)**:
-  - Updated `server/src/scripts/resetDemo.ts` (clears leave flags before removing `DEMO-%` users) and `server/src/scripts/seedDemo.ts` (adds `DEMO-DE2`/`DEMO-DH2` covering staff + valid sample PNG files on Opportunity Documents and Survey Revisions), then ran `npm --workspace @fire-safety/server run reset:demo` and `npm --workspace @fire-safety/server run seed:demo` cleanly (10 demo users, 3 customers, 28 lead fixtures, 22 opportunities, 21 design jobs, 1 survey draft, 2 projects).
-  - `npm run typecheck --workspaces`: 0 errors across `@fire-safety/client` and `@fire-safety/server`.
-  - `npm --workspace @fire-safety/server run lint`: 0 warnings, 0 errors across 150 files (`oxlint src`).
-  - `npm --workspace @fire-safety/server test`: 30/30 test files passing (133/133 tests, including `crm.workflow.test.ts`, `engineering.loopbacks.test.ts`, `admin.leave.test.ts`, `project.service.test.ts`, and `app.test.ts` with loopback binding enabled).
-  - `npm --workspace @fire-safety/client run build`: 2,773 modules transformed, built production bundle cleanly in 6.21s.
+  - Updated `server/src/scripts/resetDemo.ts` (clears leave flags before removing `DEMO-%` users) and `server/src/scripts/seedDemo.ts` (adds `DEMO-DE2`/`DEMO-DH2` covering staff + valid sample PNG files on Opportunity Documents and Survey Revisions), then ran `npm --workspace @kanha-fire-safety/server run reset:demo` and `npm --workspace @kanha-fire-safety/server run seed:demo` cleanly (10 demo users, 3 customers, 28 lead fixtures, 22 opportunities, 21 design jobs, 1 survey draft, 2 projects).
+  - `npm run typecheck --workspaces`: 0 errors across `@kanha-fire-safety/client` and `@kanha-fire-safety/server`.
+  - `npm --workspace @kanha-fire-safety/server run lint`: 0 warnings, 0 errors across 150 files (`oxlint src`).
+  - `npm --workspace @kanha-fire-safety/server test`: 30/30 test files passing (133/133 tests, including `crm.workflow.test.ts`, `engineering.loopbacks.test.ts`, `admin.leave.test.ts`, `project.service.test.ts`, and `app.test.ts` with loopback binding enabled).
+  - `npm --workspace @kanha-fire-safety/client run build`: 2,773 modules transformed, built production bundle cleanly in 6.21s.
   - Also reconciled stale `phase.md` table entry for P6 (already implemented locally on 2026-11-11).
 
 ## Phase 8: Quality, Inspection, Snag Lists & Statutory Handover — 2026-11-23
@@ -296,10 +296,10 @@
     - 2 Punch Items (`PCH-2026-00001` major verified closed, `PCH-2026-00002` minor assigned).
     - 1 Handover record with accepted Clearance, NOC, and Completion Document ready for operational completion certification.
 - **Verification & Status**:
-  - `npm --workspace @fire-safety/server run typecheck`: 0 errors.
-  - `npm --workspace @fire-safety/server run lint`: 0 errors, 0 warnings across 146 files.
-  - `npm --workspace @fire-safety/server test`: 26/26 test files passing (117/117 tests passing, including 11/11 quality invariant tests and 6/6 foundation app tests).
-  - `npm --workspace @fire-safety/client run build`: Built production assets cleanly in 7.62s.
+  - `npm --workspace @kanha-fire-safety/server run typecheck`: 0 errors.
+  - `npm --workspace @kanha-fire-safety/server run lint`: 0 errors, 0 warnings across 146 files.
+  - `npm --workspace @kanha-fire-safety/server test`: 26/26 test files passing (117/117 tests passing, including 11/11 quality invariant tests and 6/6 foundation app tests).
+  - `npm --workspace @kanha-fire-safety/client run build`: Built production assets cleanly in 7.62s.
   - PostgreSQL database migrated and seeded.
 
 ## Phase 7: Project Execution, Daily Progress Reports & Site Variations — 2026-11-11
@@ -346,9 +346,9 @@
     - 1 Approved petty expense (`EXP-2026-00001` for anchor bolts)
 - **Verification & Status**:
   - `npm run typecheck --workspaces`: 0 errors across server and client.
-  - `npm --workspace @fire-safety/server run lint`: 0 errors, 0 warnings across 140 files.
-  - `npm --workspace @fire-safety/server test`: 25/25 test files passing (107/107 tests).
-  - `npm --workspace @fire-safety/client run build`: Built cleanly in 7.67s.
+  - `npm --workspace @kanha-fire-safety/server run lint`: 0 errors, 0 warnings across 140 files.
+  - `npm --workspace @kanha-fire-safety/server test`: 25/25 test files passing (107/107 tests).
+  - `npm --workspace @kanha-fire-safety/client run build`: Built cleanly in 7.67s.
   - PostgreSQL database migrated and seeded.
 
 ## Phase 5: Executive & Operational Dashboard Command Center — 2026-11-11
@@ -375,9 +375,9 @@
     - `Procurement & Deliveries`: Purchase orders queue and active delivery fulfillment tracker.
     - `Projects`: Active started projects register with commercial baseline status.
 - **Verification & Status**:
-  - `npm run typecheck --workspace @fire-safety/client`: 0 errors.
-  - `npm run build --workspace @fire-safety/client`: Built 2,757 modules cleanly into production assets (`/dist`) in 6.60s.
-  - `npm run typecheck --workspaces`: 0 errors across `@fire-safety/client` and `@fire-safety/server`.
+  - `npm run typecheck --workspace @kanha-fire-safety/client`: 0 errors.
+  - `npm run build --workspace @kanha-fire-safety/client`: Built 2,757 modules cleanly into production assets (`/dist`) in 6.60s.
+  - `npm run typecheck --workspaces`: 0 errors across `@kanha-fire-safety/client` and `@kanha-fire-safety/server`.
 
 ## Master Data: Item & Vendor Excel Bulk Import — 2026-11-11
 
@@ -415,9 +415,9 @@
 - **Verification & Status**:
   - `server/src/modules/masters/masters.imports.test.ts`: 3/3 tests passing.
   - `npm run typecheck --workspaces`: 0 errors across server and client.
-  - `npm run lint --workspace @fire-safety/server`: 0 errors, 0 warnings.
-  - `npm run build --workspace @fire-safety/client`: Built cleanly in 6.27s.
-  - `npm run build --workspace @fire-safety/server`: Built cleanly with `tsc -p tsconfig.build.json`.
+  - `npm run lint --workspace @kanha-fire-safety/server`: 0 errors, 0 warnings.
+  - `npm run build --workspace @kanha-fire-safety/client`: Built cleanly in 6.27s.
+  - `npm run build --workspace @kanha-fire-safety/server`: Built cleanly with `tsc -p tsconfig.build.json`.
 
 ## Phase 4: Purchase Orders (PO) & Goods Receipts (GRN) Lifecycle — 2026-11-04
 
@@ -453,13 +453,13 @@
   - `client/src/app/App.tsx` & `client/src/app/AppShell.tsx`: Configured routes (`/procurement/purchase-orders`, `/procurement/purchase-orders/:poId`) and sidebar navigation.
 - **Demo Seeding & Automated Verification**:
   - `server/src/scripts/seedDemo.ts`: Seeded `DEMO-PO-001` (partially delivered with `DEMO-GRN-001` and inspected line items), `DEMO-PO-002` (approved ready to issue), and `DEMO-PO-003` (draft direct PO).
-  - `npm run seed:demo --workspace @fire-safety/server`: Exit code 0.
-  - `npm run typecheck --workspace @fire-safety/server`: 0 errors.
-  - `npm run lint --workspace @fire-safety/server`: 0 errors, 0 warnings.
-  - `npm run test --workspace @fire-safety/server`: 22/22 test files, 92/92 tests passed.
-  - `npm run typecheck --workspace @fire-safety/client`: 0 errors.
-  - `npm run lint --workspace @fire-safety/client`: 0 errors, 0 warnings.
-  - `npm run build --workspace @fire-safety/client`: Built cleanly in 9.22s.
+  - `npm run seed:demo --workspace @kanha-fire-safety/server`: Exit code 0.
+  - `npm run typecheck --workspace @kanha-fire-safety/server`: 0 errors.
+  - `npm run lint --workspace @kanha-fire-safety/server`: 0 errors, 0 warnings.
+  - `npm run test --workspace @kanha-fire-safety/server`: 22/22 test files, 92/92 tests passed.
+  - `npm run typecheck --workspace @kanha-fire-safety/client`: 0 errors.
+  - `npm run lint --workspace @kanha-fire-safety/client`: 0 errors, 0 warnings.
+  - `npm run build --workspace @kanha-fire-safety/client`: Built cleanly in 9.22s.
 
 - **Context & Requirement**:
   - Previously, brand/make in RFQ offer recording and vendor price inquiries required raw, free-form text input (`brandOffered: string`), even though item brands/makes (`brands`, `item_brands`, `item_brand_offerings`) were already systematically defined in Master Data.
@@ -490,13 +490,13 @@
     - Automatically snapshots `item.brands` into `eligibleBrands` when catalogue items are added.
     - Displays approved makes badges (`Approved makes: Sentinel, Velocity`) directly on line-item cards.
 - **Verification & Status**:
-  - `npm run typecheck --workspace @fire-safety/server`: 0 errors.
-  - `npm run typecheck --workspace @fire-safety/client`: 0 errors (`tsc -b` passed).
-  - `npm run lint --workspace @fire-safety/client`: 0 errors across all files.
-  - `npm run build --workspace @fire-safety/client`: Built 2,750 modules cleanly into `/dist` in 7.20s.
-  - `npm run test --workspace @fire-safety/server -- src/modules/procurement/`: 2 suites, 10 tests passed.
-  - `npm run test --workspace @fire-safety/server -- src/app.test.ts`: 6 tests passed.
-  - `npm run seed:demo --workspace @fire-safety/server`: Seed completed cleanly with 0 errors.
+  - `npm run typecheck --workspace @kanha-fire-safety/server`: 0 errors.
+  - `npm run typecheck --workspace @kanha-fire-safety/client`: 0 errors (`tsc -b` passed).
+  - `npm run lint --workspace @kanha-fire-safety/client`: 0 errors across all files.
+  - `npm run build --workspace @kanha-fire-safety/client`: Built 2,750 modules cleanly into `/dist` in 7.20s.
+  - `npm run test --workspace @kanha-fire-safety/server -- src/modules/procurement/`: 2 suites, 10 tests passed.
+  - `npm run test --workspace @kanha-fire-safety/server -- src/app.test.ts`: 6 tests passed.
+  - `npm run seed:demo --workspace @kanha-fire-safety/server`: Seed completed cleanly with 0 errors.
 
 ## Removal of Technical Reviews Requirement & PO / Price Inquiry Data Seeding — 2026-11-03
 
@@ -552,7 +552,7 @@
   - In `client/vite.config.ts`, added `resolve.dedupe: ['react', 'react-dom']` and `optimizeDeps: { include: ['react', 'react-dom'] }` to enforce a single deduped React instance across all workspace libraries (`framer-motion`, `cmdk`, `radix-ui`, etc.).
   - Purged the stale `.vite` dependency pre-bundle caches (`client/node_modules/.vite` and `node_modules/.vite`).
   - Refactored `client/src/hooks/use-mobile.ts` to use direct named imports `{ useState, useEffect }` from `"react"`.
-- **Verification**: `npm run typecheck --workspace @fire-safety/client` passed with 0 errors; `npm run build --workspace @fire-safety/client` built in 5.36s with 0 errors.
+- **Verification**: `npm run typecheck --workspace @kanha-fire-safety/client` passed with 0 errors; `npm run build --workspace @kanha-fire-safety/client` built in 5.36s with 0 errors.
 
 ## PO Price Inquiry UI/UX Overhaul & Standardized Component Architecture — 2026-11-03
 
@@ -586,7 +586,7 @@
 - **Verification**:
   - Client and Server TypeScript: `npm run typecheck` passed with 0 errors across both workspaces.
   - Linter: `npm run lint` reported 0 warnings and 0 errors across 91 files (`oxlint`).
-  - Production build: `npm run build --workspace @fire-safety/client` built in 6.44s with 0 errors.
+  - Production build: `npm run build --workspace @kanha-fire-safety/client` built in 6.44s with 0 errors.
   - Server test suite: 20 test files and 83 tests passing (`vitest run`).
 
 ## Vendor Price Inquiries with WhatsApp links, self-fill portal, and price comparison — 2026-11-03
@@ -668,7 +668,7 @@ Implemented full vendor registration, dual onboarding (internal employee entry +
 ### Verification
 
 - Database migrations: `drizzle/0022_sour_owl.sql` applied cleanly to Postgres; `npm run db:check` reports "Everything's fine 🐶🔥".
-- Seed check: `npm run seed:demo --workspace @fire-safety/server` passed cleanly.
+- Seed check: `npm run seed:demo --workspace @kanha-fire-safety/server` passed cleanly.
 - Unit & Integration tests: All 85 server tests across 20 suites passed (`vitest run`).
 - Code hygiene: `npm run lint` reported 0 warnings and 0 errors across 196 files (both client and server).
 - Type safety: `npm run typecheck` passed with 0 errors across both client and server.
